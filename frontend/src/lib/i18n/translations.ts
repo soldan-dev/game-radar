@@ -141,6 +141,9 @@ export interface Translations {
     themeHintBlipSize: string;
     themeHintBlipOpacity: string;
     themeHintBlipTimeout: string;
+    softwareRendering: string;
+    softwareRenderingHint: string;
+    softwareRenderingRestart: string;
 
     // Theme Colors
     backgroundColor: string;
@@ -346,6 +349,11 @@ const en: Translations = {
         "Opacity of the blip graphic (0–1). Lower makes the dot softer; 1 is solid.",
     themeHintBlipTimeout:
         "How long the blip remains visible after the last update, in ms (50–5000). Controls fade persistence.",
+    softwareRendering: "Draw without the GPU",
+    softwareRenderingHint:
+        "Keeps the radar smooth when a game loads the GPU. Turn it off if the overlay is not displayed correctly. Applies to all themes.",
+    softwareRenderingRestart:
+        "Takes effect after you exit and restart the app.",
 
     // Theme Colors
     backgroundColor: "Background Color",
@@ -551,6 +559,11 @@ const ru: Translations = {
         "Прозрачность метки (0–1). Ниже — мягче; 1 — плотная точка.",
     themeHintBlipTimeout:
         "Сколько миллисекунд метка остаётся видимой после последнего обновления (50–5000). Управляет затуханием.",
+    softwareRendering: "Рисовать без видеокарты",
+    softwareRenderingHint:
+        "Радар не зависает, когда игра загружает видеокарту. Выключите, если оверлей отображается неправильно. Действует для всех тем.",
+    softwareRenderingRestart:
+        "Изменение сработает после выхода из программы и повторного запуска.",
 
     // Theme Colors
     backgroundColor: "Цвет фона",

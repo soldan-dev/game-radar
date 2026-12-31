@@ -164,6 +164,24 @@ func (c *Config) SetLanguage(language string) error {
 	return c.persistUnlocked()
 }
 
+func (c *Config) getSoftwareRendering() bool {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	return c.Radar.SoftwareRendering
+}
+
+func (c *Config) setSoftwareRendering(enabled bool) error {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	previous := c.Radar.SoftwareRendering
+	c.Radar.SoftwareRendering = enabled
+	if err := c.persistUnlocked(); err != nil {
+		c.Radar.SoftwareRendering = previous
+		return err
+	}
+	return nil
+}
+
 func (c *Config) getTheme() models.Theme {
 	c.mu.Lock()
 	defer c.mu.Unlock()

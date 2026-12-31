@@ -16,6 +16,8 @@ export function GetLanguage():Promise<string>;
 
 export function GetSelectedDevice():Promise<models.DeviceSpeakers>;
 
+export function GetSoftwareRendering():Promise<boolean>;
+
 export function GetTheme():Promise<models.Theme>;
 
 export function GetThemes():Promise<Array<models.Theme>>;
@@ -37,6 +39,8 @@ export function SetLanguage(arg1:string):Promise<void>;
 export function SetNormalWindow():Promise<void>;
 
 export function SetRadarOverlay():Promise<void>;
+
+export function SetSoftwareRendering(arg1:boolean):Promise<void>;
 
 export function SetTheme(arg1:models.Theme):Promise<void>;
 

@@ -30,6 +30,10 @@ export function GetSelectedDevice() {
   return window['go']['app']['App']['GetSelectedDevice']();
 }
 
+export function GetSoftwareRendering() {
+  return window['go']['app']['App']['GetSoftwareRendering']();
+}
+
 export function GetTheme() {
   return window['go']['app']['App']['GetTheme']();
 }
@@ -72,6 +76,10 @@ export function SetNormalWindow() {
 
 export function SetRadarOverlay() {
   return window['go']['app']['App']['SetRadarOverlay']();
+}
+
+export function SetSoftwareRendering(arg1) {
+  return window['go']['app']['App']['SetSoftwareRendering'](arg1);
 }
 
 export function SetTheme(arg1) {

@@ -180,7 +180,7 @@ Key settings:
 - `radar.theme_name` — active theme.
 - `radar.device_speakers_id` — selected playback device ID.
 - `radar.intensity_filter` — weak signal cutoff threshold, applied after the theme gain (higher value = more low-intensity signals are ignored).
-- `radar.software_rendering` — draw the overlay without the GPU (default `true`), so that a game cannot stall it. Set to `false` if the overlay is not displayed correctly.
+- `radar.software_rendering` — draw the overlay without the GPU (default `true`), so that a game cannot stall it. Set to `false` if the overlay is not displayed correctly. Also available as a switch in the theme editor; applied after a restart.
 - `radar.amplifier` — global sensitivity multiplier.
 - `themes.<name>.size`, `pos_x`, `pos_y` — radar size and position.
 - `themes.<name>.section_count`, `ring_count` — sectors and rings count.

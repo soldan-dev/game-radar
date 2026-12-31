@@ -205,3 +205,17 @@ func (a *App) ReportRadarStats(fps, maxFrameGap, blips, dropped, avgLatency, max
 		"max_latency_ms", maxLatency,
 	)
 }
+
+// GetSoftwareRendering reports whether the window is set to be drawn without the GPU.
+func (a *App) GetSoftwareRendering() bool {
+	return a.config.getSoftwareRendering()
+}
+
+// SetSoftwareRendering saves the setting; WebView2 applies it only on the next app start.
+func (a *App) SetSoftwareRendering(enabled bool) error {
+	if err := a.config.setSoftwareRendering(enabled); err != nil {
+		return fmt.Errorf("app.SetSoftwareRendering: failed to save config: %w", err)
+	}
+	a.logger.InfoContext(a.ctx, "software rendering changed, restart required", "enabled", enabled)
+	return nil
+}
