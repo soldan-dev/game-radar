@@ -6,6 +6,7 @@ import (
 	"game-radar/services/audiodriver"
 	"log/slog"
 	"math"
+	"time"
 )
 
 const (
@@ -19,7 +20,11 @@ const (
 	sr         // side right | 90
 
 	channelSize = 6
-	historySize = 6
+	// analysisWindow is the number of consecutive measurements (one per device period, usually 10 ms)
+	// merged into one blip.
+	analysisWindow = 2
+	// noiseFloor is the intensity treated as silence (-60 dB).
+	noiseFloor = 0.001
 )
 
 type AudioDriver interface {
@@ -85,9 +90,7 @@ func GetSpeakerChannelsMap71(peaks []float32) []SpeakerChannel {
 
 type Radar struct {
 	audioDriver     audiodriver.AudioDriver
-	peaksChan       chan []float32
 	blipsChan       chan models.Blip
-	history         [][]float32
 	intensityFilter float32
 	amplifier       float64
 	logger          *slog.Logger
@@ -97,7 +100,6 @@ func NewRadarService(audioDriver audiodriver.AudioDriver, intensityFilter float3
 	r := &Radar{
 		audioDriver:     audioDriver,
 		blipsChan:       make(chan models.Blip, channelSize),
-		history:         make([][]float32, historySize),
 		intensityFilter: intensityFilter,
 		amplifier:       amplifier,
 		logger:          logger,
@@ -106,82 +108,78 @@ func NewRadarService(audioDriver audiodriver.AudioDriver, intensityFilter float3
 }
 
 func (r *Radar) Start(ctx context.Context, device models.DeviceSpeakers) {
-	r.peaksChan = make(chan []float32, channelSize)
+	peaksChan := make(chan []float32, channelSize)
 	go func() {
-		_ = r.audioDriver.LoopbackDeviceSpeakers(ctx, device, r)
+		if err := r.audioDriver.LoopbackDeviceSpeakers(ctx, device, peaksWriter(peaksChan)); err != nil {
+			r.logger.Error("audio capture stopped", "error", err)
+		}
 	}()
 
 	// Process data coming from the audio driver.
-	go r.processAudioData(ctx, device)
+	go r.processAudioData(ctx, device, peaksChan)
 }
 
-func (r *Radar) Write(peaks []float32) {
-	r.peaksChan <- peaks
+// peaksWriter passes measurements to the analysis goroutine without ever blocking audio capture.
+type peaksWriter chan []float32
+
+// Write queues a copy of peaks: the driver reuses its buffer for the next measurement.
+func (w peaksWriter) Write(peaks []float32) {
+	sendLatest(w, append([]float32(nil), peaks...))
 }
 
-func (r *Radar) processAudioData(ctx context.Context, device models.DeviceSpeakers) {
-	var iterator int
-	for peaks := range r.peaksChan {
+// sendLatest sends v and, when the channel is full, discards the oldest queued value.
+func sendLatest[T any](ch chan T, v T) {
+	for {
+		select {
+		case ch <- v:
+			return
+		default:
+		}
+		select {
+		case <-ch:
+		default:
+		}
+	}
+}
+
+func (r *Radar) processAudioData(ctx context.Context, device models.DeviceSpeakers, peaksChan <-chan []float32) {
+	window := make([]float32, device.Channels)
+	collected := 0
+	for {
 		select {
 		case <-ctx.Done():
 			return
-		default:
-			r.history[iterator] = peaks
-
-			// fill history
-			if iterator < len(r.history)-1 {
-				iterator++
+		case peaks := <-peaksChan:
+			mergePeaks(window, peaks)
+			collected++
+			if collected < analysisWindow {
 				continue
 			}
 
-			weightedHistory := r.calculateWeightedHistory(device.Channels)
-
-			blip := r.calculateBlip(GetSpeakerChannelsMap71(weightedHistory))
+			blip := r.calculateBlip(GetSpeakerChannelsMap71(window))
 			if !blip.IsNil() {
-				r.blipsChan <- blip
+				blip.Timestamp = time.Now().UnixMilli()
+				sendLatest(r.blipsChan, blip)
 			}
 
-			r.history = make([][]float32, historySize)
-			iterator = 0
+			clear(window)
+			collected = 0
 		}
 	}
 }
 
-func (r *Radar) calculateWeightedHistory(channelsCount uint32) []float32 {
-	weightedPeaks := make([]float32, channelsCount)
-
-	historySize := len(r.history)
-	if historySize == 0 {
-		return weightedPeaks
+// mergePeaks keeps the loudest value of every channel, so a short sound is not averaged away.
+func mergePeaks(window, peaks []float32) {
+	for i := range min(len(window), len(peaks)) {
+		window[i] = max(window[i], peaks[i])
 	}
-
-	for _, peaks := range r.history {
-		for i := range channelsCount {
-			if int(i) >= len(peaks) {
-				break
-			}
-			weightedPeaks[i] += peaks[i]
-		}
-	}
-
-	for i := range weightedPeaks {
-		weightedPeaks[i] /= float32(historySize)
-	}
-
-	return weightedPeaks
 }
 
 func (r *Radar) calculateBlip(channels []SpeakerChannel) models.Blip {
 	var sinSum, cosSum float64
-	panChannels := 0
 
 	for _, channel := range channels {
 		if channel.IsUnused {
-			continue
-		}
-
-		panChannels++
-		if channel.PeakValue < r.intensityFilter {
 			continue
 		}
 
@@ -190,17 +188,17 @@ func (r *Radar) calculateBlip(channels []SpeakerChannel) models.Blip {
 		cosSum += math.Cos(angle) * float64(channel.PeakValue)
 	}
 
-	if panChannels == 0 {
+	// The threshold is applied by the UI after the theme gain. Cutting single channels here would hide
+	// quiet sounds at any gain and pull the direction of the rest towards the loudest channel.
+	intensity := math.Hypot(sinSum, cosSum) * r.amplifier
+	if intensity < noiseFloor {
 		return models.Blip{}
 	}
 
-	count := float64(panChannels)
-	sinSum /= count
-	cosSum /= count
-
 	blip := models.Blip{
 		Angle:     math.Atan2(sinSum, cosSum) * 180 / math.Pi,
-		Intensity: math.Sqrt(cosSum*cosSum+sinSum*sinSum) * r.amplifier,
+		Intensity: intensity,
+		Threshold: float64(r.intensityFilter),
 	}
 
 	blip.Angle = math.Mod(blip.Angle+360, 360)
@@ -209,9 +207,7 @@ func (r *Radar) calculateBlip(channels []SpeakerChannel) models.Blip {
 		blip.Angle = 0
 	}
 
-	if blip.Intensity > 0.001 {
-		r.logger.Debug("channels", "channels", channels, "blip", blip)
-	}
+	r.logger.Debug("channels", "channels", channels, "blip", blip)
 
 	return blip
 }

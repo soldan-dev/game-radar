@@ -313,7 +313,7 @@ const en: Translations = {
     themeHintThemeName:
         "Name of this theme preset as it appears in the list and when saved. Use a short unique name so you can tell presets apart.",
     themeHintIntensityMultiplier:
-        "Multiplies the strength of directional blips from the audio engine before they are drawn. Range 0.1–5. Lower values make quiet sounds subtler; higher values make the radar react more strongly. Does not change real audio volume.",
+        "Radar sensitivity. Range 0.1–15. Higher values reveal quieter and more distant sounds; lower them if the radar reacts to background noise. Does not change real audio volume.",
     themeHintBackgroundColor:
         "RGB from the color picker plus opacity (A, 0–255) for the canvas background behind the radar. Lower opacity makes the overlay more transparent so you can see the game through it.",
     themeHintGridColor:
@@ -337,7 +337,7 @@ const en: Translations = {
     themeHintSectionBrightOpacity:
         "Peak opacity when a sector is highlighted by sound (0–1). Contrast with base opacity controls how obvious the flash is.",
     themeHintSectionTimeout:
-        "How long a sector stays bright after activity, in milliseconds (50–5000). Shorter feels snappier; longer leaves a trail.",
+        "How long a sector takes to fade out after a sound, in milliseconds (50–5000). Shorter feels snappier; longer leaves a trail.",
     themeHintShowBlips:
         "When enabled, draws the moving directional blip dot in addition to sector highlights. Turn off if you only want sector glow.",
     themeHintBlipSize:
@@ -518,7 +518,7 @@ const ru: Translations = {
     themeHintThemeName:
         "Внутреннее имя сохранённого пресета темы — так оно отображается в списке и при сохранении. Короткое уникальное имя упрощает выбор нужной темы.",
     themeHintIntensityMultiplier:
-        "Множитель силы направленных меток (blip) после анализа звука, до отрисовки. Диапазон 0,1–5. Меньше — тише реакция на слабые звуки; больше — сильнее подсветка направления. Не меняет громкость реального аудио.",
+        "Чувствительность радара. Диапазон 0,1–15. Больше — видны более тихие и далёкие звуки; уменьшите, если радар реагирует на фоновый шум. Не меняет громкость реального аудио.",
     themeHintBackgroundColor:
         "RGB из палитры плюс непрозрачность канала A (0–255) для фона canvas под радаром. Меньше A — прозрачнее оверлей, лучше видно игру.",
     themeHintGridColor:
@@ -542,7 +542,7 @@ const ru: Translations = {
     themeHintSectionBrightOpacity:
         "Максимальная непрозрачность сектора при подсветке (0–1). Контраст с базовой задаёт яркость вспышки.",
     themeHintSectionTimeout:
-        "Сколько миллисекунд сектор остаётся подсвеченным после активности (50–5000). Короче — резче; дольше — длиннее «хвост».",
+        "За сколько миллисекунд сектор плавно гаснет после звука (50–5000). Короче — резче; дольше — длиннее «хвост».",
     themeHintShowBlips:
         "Включает движущуюся точку направления (метку) в дополнение к подсветке секторов. Выключите, если нужна только заливка секторов.",
     themeHintBlipSize:

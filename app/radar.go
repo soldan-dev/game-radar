@@ -192,3 +192,16 @@ func (a *App) GetBlipType() models.Blip {
 func (a *App) GetTheme() models.Theme {
 	return a.config.getTheme()
 }
+
+// ReportRadarStats logs overlay rendering statistics collected by the frontend over one interval.
+// Latency is measured from sound analysis to the first drawn frame, in milliseconds.
+func (a *App) ReportRadarStats(fps, maxFrameGap, blips, dropped, avgLatency, maxLatency float64) {
+	a.logger.InfoContext(a.ctx, "radar stats",
+		"fps", fps,
+		"max_frame_gap_ms", maxFrameGap,
+		"blips", blips,
+		"dropped", dropped,
+		"avg_latency_ms", avgLatency,
+		"max_latency_ms", maxLatency,
+	)
+}

@@ -22,7 +22,7 @@ const (
 	DefaultAppLogFile   = "app.log"
 	DefaultWailsLogFile = "wails.log"
 
-	// DefaultIntensityFilter is the minimum channel peak (0..1) below which a channel is ignored in the direction vector.
+	// DefaultIntensityFilter is the sound level (0..1, after the theme gain) below which the radar shows nothing.
 	DefaultIntensityFilter float32 = 0.1
 	// DefaultAmplifier scales blip intensity after analysis (before frontend theme processing).
 	DefaultAmplifier float64 = 1.0
@@ -33,10 +33,11 @@ type Config struct {
 
 	Language string `toml:"language"`
 	Radar    struct {
-		ThemeName        string  `toml:"theme_name"`
-		DeviceSpeakersID string  `toml:"device_speakers_id"`
-		IntensityFilter  float32 `toml:"intensity_filter"` // low-channel threshold; 0 in file -> DefaultIntensityFilter
-		Amplifier        float64 `toml:"amplifier"`        // analysis gain; 0 in file -> DefaultAmplifier
+		ThemeName         string  `toml:"theme_name"`
+		DeviceSpeakersID  string  `toml:"device_speakers_id"`
+		IntensityFilter   float32 `toml:"intensity_filter"`   // low-channel threshold; 0 in file -> DefaultIntensityFilter
+		SoftwareRendering bool    `toml:"software_rendering"` // draw without the GPU, so a game cannot stall the overlay
+		Amplifier         float64 `toml:"amplifier"`          // analysis gain; 0 in file -> DefaultAmplifier
 	} `toml:"radar"`
 	Logs struct {
 		Dir     string `toml:"dir"`
@@ -297,6 +298,8 @@ func (c *Config) getLanguage() string {
 
 func LoadConfig() (*Config, error) {
 	config := &Config{}
+	// Default for new and older config files; an explicit value in the file overrides it.
+	config.Radar.SoftwareRendering = true
 	if _, err := os.Stat(configFile); os.IsNotExist(err) {
 		defaultTheme := models.DefaultTheme()
 		config.Radar.ThemeName = defaultTheme.Name

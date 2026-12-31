@@ -28,6 +28,8 @@ export function IsOverlayMode():Promise<boolean>;
 
 export function QuitFromTray():Promise<void>;
 
+export function ReportRadarStats(arg1:number,arg2:number,arg3:number,arg4:number,arg5:number,arg6:number):Promise<void>;
+
 export function SetDevice(arg1:models.DeviceSpeakers):Promise<void>;
 
 export function SetLanguage(arg1:string):Promise<void>;

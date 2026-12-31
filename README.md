@@ -31,8 +31,8 @@ _Left: theme and behavior settings. Right: a compact overlay during gameplay._
 ## ⚙️ How it works
 
 1. **Audio capture** — Windows Core Audio (WASAPI) loopback reads peak levels for all channels of the selected device.
-2. **Direction analysis (more precisely)** — for 7.1, fixed channel angles are used: FL=330°, FR=30°, FC=0°, BL=210°, BR=150°, SL=270°, SR=90° (LFE is excluded). Channels below `intensity_filter` are discarded as weak. For the remaining channels, the app computes a weighted vector sum `sin(angle)*peak` and `cos(angle)*peak`; then the angle is calculated with `atan2(sinSum, cosSum)` and normalized to `0..359`.
-3. **Signal stabilization** — before direction is computed, peaks are averaged over a short history window (6 samples). Final intensity is the resulting vector magnitude `sqrt(cosSum² + sinSum²)` multiplied by `amplifier`.
+2. **Direction analysis (more precisely)** — for 7.1, fixed channel angles are used: FL=330°, FR=30°, FC=0°, BL=210°, BR=150°, SL=270°, SR=90° (LFE is excluded). The app computes a weighted vector sum `sin(angle)*peak` and `cos(angle)*peak`; then the angle is calculated with `atan2(sinSum, cosSum)` and normalized to `0..359`.
+3. **Signal stabilization** — the loudest peak of each channel is taken over a short window (2 device periods, usually 20 ms), so short sounds are not lost. Intensity is the resulting vector magnitude `sqrt(cosSum² + sinSum²)` multiplied by `amplifier`. Sounds that stay below `intensity_filter` after the theme gain are not shown.
 4. **Visualization** — `Blip` data is sent via Wails events to the Svelte frontend, which draws the radar on Canvas.
 
 ## 🚀 Getting started
@@ -179,7 +179,8 @@ Key settings:
 - `language` — UI language (`ru`/`en`).
 - `radar.theme_name` — active theme.
 - `radar.device_speakers_id` — selected playback device ID.
-- `radar.intensity_filter` — weak signal cutoff threshold (higher value = more low-intensity signals are ignored).
+- `radar.intensity_filter` — weak signal cutoff threshold, applied after the theme gain (higher value = more low-intensity signals are ignored).
+- `radar.software_rendering` — draw the overlay without the GPU (default `true`), so that a game cannot stall it. Set to `false` if the overlay is not displayed correctly.
 - `radar.amplifier` — global sensitivity multiplier.
 - `themes.<name>.size`, `pos_x`, `pos_y` — radar size and position.
 - `themes.<name>.section_count`, `ring_count` — sectors and rings count.

@@ -27,6 +27,8 @@ export namespace models {
 	    angle: number;
 	    distance: number;
 	    intensity: number;
+	    threshold: number;
+	    timestamp: number;
 	
 	    static createFrom(source: any = {}) {
 	        return new Blip(source);
@@ -37,6 +39,8 @@ export namespace models {
 	        this.angle = source["angle"];
 	        this.distance = source["distance"];
 	        this.intensity = source["intensity"];
+	        this.threshold = source["threshold"];
+	        this.timestamp = source["timestamp"];
 	    }
 	}
 	export class DeviceSpeakers {
