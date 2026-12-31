@@ -30,6 +30,7 @@ var appIcon []byte
 
 func main() {
 	slog.Info("main begin")
+	app.WaitForPreviousInstance()
 	config, err := app.LoadConfig()
 	if err != nil {
 		slog.Error("config load failed", "error", err)
@@ -82,6 +83,7 @@ func main() {
 			a.StopRadar()
 			a.ShutdownTray()
 			systray.Quit()
+			a.RelaunchIfRequested()
 			closeLogs()
 			slog.Info("onshutdown complete")
 		},

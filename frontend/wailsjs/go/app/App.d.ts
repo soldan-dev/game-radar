@@ -28,9 +28,13 @@ export function InitTray(arg1:Array<number>):Promise<void>;
 
 export function IsOverlayMode():Promise<boolean>;
 
+export function IsRestartRequired():Promise<boolean>;
+
 export function QuitFromTray():Promise<void>;
 
 export function ReportRadarStats(arg1:number,arg2:number,arg3:number,arg4:number,arg5:number,arg6:number):Promise<void>;
+
+export function RestartApp():Promise<void>;
 
 export function SetDevice(arg1:models.DeviceSpeakers):Promise<void>;
 

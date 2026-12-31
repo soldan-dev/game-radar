@@ -143,7 +143,9 @@ export interface Translations {
     themeHintBlipTimeout: string;
     softwareRendering: string;
     softwareRenderingHint: string;
-    softwareRenderingRestart: string;
+    restartRequired: string;
+    restartRequiredDetails: string;
+    restartApp: string;
 
     // Theme Colors
     backgroundColor: string;
@@ -352,8 +354,10 @@ const en: Translations = {
     softwareRendering: "Draw without the GPU",
     softwareRenderingHint:
         "Keeps the radar smooth when a game loads the GPU. Turn it off if the overlay is not displayed correctly. Applies to all themes.",
-    softwareRenderingRestart:
-        "Takes effect after you exit and restart the app.",
+    restartRequired: "Restart required",
+    restartRequiredDetails:
+        "The change takes effect after a restart. Unsaved theme changes will be lost.",
+    restartApp: "Restart",
 
     // Theme Colors
     backgroundColor: "Background Color",
@@ -562,8 +566,10 @@ const ru: Translations = {
     softwareRendering: "Рисовать без видеокарты",
     softwareRenderingHint:
         "Радар не зависает, когда игра загружает видеокарту. Выключите, если оверлей отображается неправильно. Действует для всех тем.",
-    softwareRenderingRestart:
-        "Изменение сработает после выхода из программы и повторного запуска.",
+    restartRequired: "Требуется перезапуск",
+    restartRequiredDetails:
+        "Изменение сработает после перезапуска программы. Несохранённые изменения темы пропадут.",
+    restartApp: "Перезапустить",
 
     // Theme Colors
     backgroundColor: "Цвет фона",

@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"runtime/debug"
 	"sync"
+	"sync/atomic"
 
 	"github.com/getlantern/systray"
 )
@@ -24,6 +25,9 @@ type App struct {
 	mu            sync.Mutex
 	overlayMode   bool
 	overlayStatus chan bool
+
+	startedSoftwareRendering bool // value WebView2 was created with
+	restartRequested         atomic.Bool
 
 	trayTitle      string
 	trayIcon       []byte
@@ -54,6 +58,8 @@ func NewApp(appName, appVersion string, config *Config, logger *slog.Logger) *Ap
 		overlayStatus: make(chan bool, 8),
 		trayTitle:     appName,
 		trayStopCh:    make(chan struct{}),
+
+		startedSoftwareRendering: config.Radar.SoftwareRendering,
 	}
 }
 

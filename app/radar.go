@@ -216,6 +216,6 @@ func (a *App) SetSoftwareRendering(enabled bool) error {
 	if err := a.config.setSoftwareRendering(enabled); err != nil {
 		return fmt.Errorf("app.SetSoftwareRendering: failed to save config: %w", err)
 	}
-	a.logger.InfoContext(a.ctx, "software rendering changed, restart required", "enabled", enabled)
+	a.logger.InfoContext(a.ctx, "software rendering changed", "enabled", enabled, "restart_required", a.IsRestartRequired())
 	return nil
 }
