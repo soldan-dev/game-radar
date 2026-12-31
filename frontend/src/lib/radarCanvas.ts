@@ -91,6 +91,33 @@ export function clearSectionTimers(state: RadarState): void {
     state.sectionTimers = [];
 }
 
+export interface DrawRadarOptions {
+    /** В overlay-режиме подгоняет canvas под фактический размер окна */
+    fitToContainer?: boolean;
+}
+
+function resolveLogicalSize(
+    canvas: HTMLCanvasElement,
+    themeSize: number,
+    fitToContainer: boolean,
+): number {
+    if (!fitToContainer) {
+        return themeSize;
+    }
+
+    const container = canvas.closest(".overlay-root");
+    if (!container) {
+        return themeSize;
+    }
+
+    const fit = Math.min(
+        container.clientWidth,
+        container.clientHeight,
+        themeSize,
+    );
+    return Math.max(1, fit);
+}
+
 /**
  * Main draw function for radar canvas
  */
@@ -98,19 +125,25 @@ export function drawRadar(
     ctx: CanvasRenderingContext2D,
     canvas: HTMLCanvasElement,
     state: RadarState,
+    options: DrawRadarOptions = {},
 ): void {
     const theme = state.theme;
     if (!ctx || !theme) return;
 
     const dpr = window.devicePixelRatio || 1;
-    const w = Math.max(1, Math.floor(theme.size * dpr));
-    const h = Math.max(1, Math.floor(theme.size * dpr));
+    const logicalSize = resolveLogicalSize(
+        canvas,
+        theme.size,
+        options.fitToContainer ?? false,
+    );
+    const w = Math.max(1, Math.floor(logicalSize * dpr));
+    const h = Math.max(1, Math.floor(logicalSize * dpr));
 
     if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
-        canvas.style.width = theme.size + "px";
-        canvas.style.height = theme.size + "px";
+        canvas.style.width = logicalSize + "px";
+        canvas.style.height = logicalSize + "px";
     }
 
     const c = ctx;
@@ -119,16 +152,21 @@ export function drawRadar(
 
     const cx = w / 2;
     const cy = h / 2;
-    const r = Math.min(cx, cy);
+    const lineWidth = theme.border_width * dpr;
+    const strokeInset = lineWidth / 2;
+    const outerR = Math.min(cx, cy);
+    const r = outerR - strokeInset;
 
-    // Background
+    // Background — круг совпадает с внешним краем обводки
     c.fillStyle = colorToRgba(theme.background_color);
-    c.fillRect(0, 0, w, h);
+    c.beginPath();
+    c.arc(cx, cy, outerR, 0, Math.PI * 2);
+    c.fill();
 
     // Concentric rings
     const radarColorRgba = colorToRgba(theme.radar_color);
     c.strokeStyle = radarColorRgba.replace("1)", `${theme.border_opacity})`);
-    c.lineWidth = theme.border_width * dpr;
+    c.lineWidth = lineWidth;
 
     for (let i = 0; i <= theme.ring_count; i++) {
         c.beginPath();
@@ -155,7 +193,7 @@ export function drawRadar(
         c.fill();
 
         c.strokeStyle = radarColorRgba.replace("1)", `${theme.border_opacity + brightness * 0.5})`);
-        c.lineWidth = theme.border_width * dpr;
+        c.lineWidth = lineWidth;
 
         c.beginPath();
         c.moveTo(cx, cy);
@@ -181,8 +219,9 @@ export function drawRadar(
             const a = ((b.angle - 90) * Math.PI) / 180;
             const dist = Math.min(1, Math.max(0, b.distance));
             const br = theme.blip_size * dpr + (b.intensity || 0) * 2 * dpr;
-            const x = cx + Math.cos(a) * r * dist;
-            const y = cy + Math.sin(a) * r * dist;
+            const maxDist = Math.max(0, (r - br) / r);
+            const x = cx + Math.cos(a) * r * Math.min(dist, maxDist);
+            const y = cy + Math.sin(a) * r * Math.min(dist, maxDist);
 
             c.fillStyle = radarColorRgba.replace("1)", `${theme.blip_opacity})`);
             c.beginPath();
@@ -193,7 +232,7 @@ export function drawRadar(
 
     // Radar border
     c.strokeStyle = radarColorRgba.replace("1)", `${theme.border_opacity})`);
-    c.lineWidth = theme.border_width * dpr;
+    c.lineWidth = lineWidth;
     c.beginPath();
     c.arc(cx, cy, r, 0, Math.PI * 2);
     c.stroke();
