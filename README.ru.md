@@ -61,7 +61,7 @@ wails doctor
 
 ### Установка (готовый бинарник)
 
-1. Перейдите в раздел [Releases](https://github.com/danilsolovyov/game-radar/releases)
+1. Перейдите в раздел [Releases](https://github.com/soldan-dev/game-radar/releases)
 2. Скачайте `GameRadar-windows-amd64.zip`
 3. Распакуйте в любую папку
 4. Запустите `GameRadar.exe`
@@ -69,7 +69,7 @@ wails doctor
 ### Сборка из исходников
 
 ```bash
-git clone https://github.com/danilsolovyov/game-radar.git
+git clone https://github.com/soldan-dev/game-radar.git
 cd GameRadar
 wails build
 ```
@@ -195,13 +195,13 @@ Windows Sonic for Headphones — встроенная технология ви�
 
 Game Radar полностью бесплатен и открыт. Если он вам полезен, вы можете поддержать развитие проекта.
 
-### 🇷🇺 Для пользователей из России
+### 💳 Банковские карты (Россия и другие страны)
 
-- **Donate.Stream** (карты, СБП): <https://donate.stream/soldan-gameradar>
+- **lava.top**: <https://app.lava.top/soldan_dev>
 
-### 🌍 Для пользователей из других стран
+### 🪙 Криптовалюта
 
-**Криптовалюта (без регистрации и без посредников):**
+**Без регистрации и без посредников:**
 
 | Валюта               | Сеть/Токен | Адрес                                         | Trust Wallet (deeplink)                                                                                                                                                       |
 | -------------------- | ---------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -241,7 +241,7 @@ Game Radar полностью бесплатен и открыт. Если он 
 
 Откройте issue или присоединяйтесь к Telegram чату:
 
-- [Открыть issue](https://github.com/danilsolovyov/game-radar/issues)
+- [Открыть issue](https://github.com/soldan-dev/game-radar/issues)
 - [Присоединиться к Telegram чату](https://t.me/game_radar_chat)
 
 ---
