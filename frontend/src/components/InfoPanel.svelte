@@ -15,8 +15,8 @@
   /** Donation links, synchronized with README.md */
   const donationPlatformLinks = [
     {
-      labelKey: "infoDonationDonateStream" as const,
-      url: "https://donate.stream/soldan-gameradar",
+      labelKey: "infoDonationLavaTop" as const,
+      url: "https://app.lava.top/soldan_dev",
     },
   ] as const;
 
@@ -27,7 +27,7 @@
     | "infoWalletBtc"
     | "infoWalletLtc";
 
-  type DonationLabelKey = "infoDonationDonateStream";
+  type DonationLabelKey = "infoDonationLavaTop";
 
   const walletRows: {
     labelKey: WalletLabelKey;
@@ -71,8 +71,8 @@
   const contacts = [
     {
       label: "Issues",
-      value: "github.com/danilsolovyov/game-radar/issues",
-      url: "https://github.com/danilsolovyov/game-radar/issues",
+      value: "github.com/soldan-dev/game-radar/issues",
+      url: "https://github.com/soldan-dev/game-radar/issues",
     },
     {
       label: "Telegram chat",
@@ -81,8 +81,8 @@
     },
     {
       label: "Releases",
-      value: "github.com/danilsolovyov/game-radar/releases",
-      url: "https://github.com/danilsolovyov/game-radar/releases",
+      value: "github.com/soldan-dev/game-radar/releases",
+      url: "https://github.com/soldan-dev/game-radar/releases",
     },
   ] as const;
 
@@ -250,7 +250,7 @@
         <h4
           class="text-xs font-semibold uppercase tracking-wide text-muted-foreground"
         >
-          {$t.infoDonationsRussiaTitle}
+          {$t.infoDonationsCardsTitle}
         </h4>
         <div class="flex flex-wrap gap-2">
           {#each donationPlatformLinks as link (link.url)}
@@ -270,7 +270,7 @@
         <h4
           class="text-xs font-semibold uppercase tracking-wide text-muted-foreground"
         >
-          {$t.infoDonationsInternationalTitle}
+          {$t.infoDonationsCryptoTitle}
         </h4>
         <p class="text-sm text-muted-foreground">
           {$t.infoDonationsCryptoIntro}

@@ -61,7 +61,7 @@ wails doctor
 
 ### Installation (pre-built binary)
 
-1. Open [Releases](https://github.com/danilsolovyov/game-radar/releases)
+1. Open [Releases](https://github.com/soldan-dev/game-radar/releases)
 2. Download `GameRadar-windows-amd64.zip`
 3. Extract to any folder
 4. Run `GameRadar.exe`
@@ -69,7 +69,7 @@ wails doctor
 ### Build from source
 
 ```bash
-git clone https://github.com/danilsolovyov/game-radar.git
+git clone https://github.com/soldan-dev/game-radar.git
 cd GameRadar
 wails build
 ```
@@ -195,13 +195,13 @@ Key settings:
 
 Game Radar is free and open source. If you find it useful, you can support development.
 
-### 🇷🇺 For users in Russia
+### 💳 Bank cards (Russia and other countries)
 
-- **Donate.Stream** (cards, SBP): <https://donate.stream/soldan-gameradar>
+- **lava.top**: <https://app.lava.top/soldan_dev>
 
-### 🌍 For users in other countries
+### 🪙 Cryptocurrency
 
-**Cryptocurrency (no registration, no middleman):**
+**No registration, no middleman:**
 
 | Currency           | Network / token | Address                                       | Trust Wallet (deeplink)                                                                                                                                                  |
 | ------------------ | --------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -241,7 +241,7 @@ Distributed under the MIT License. See the LICENSE file for details.
 
 Questions or suggestions? Open an issue or join the Telegram chat.
 
-- [Open issue](https://github.com/danilsolovyov/game-radar/issues)
+- [Open issue](https://github.com/soldan-dev/game-radar/issues)
 - [Join Telegram chat](https://t.me/game_radar_chat)
 
 ---

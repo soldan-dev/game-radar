@@ -39,11 +39,11 @@ export interface Translations {
     infoDeveloperText: string;
     infoDonationsTitle: string;
     infoDonationsText: string;
-    infoDonationsRussiaTitle: string;
-    infoDonationsInternationalTitle: string;
+    infoDonationsCardsTitle: string;
+    infoDonationsCryptoTitle: string;
     infoDonationsCryptoIntro: string;
     infoDonationCryptobotAction: string;
-    infoDonationDonateStream: string;
+    infoDonationLavaTop: string;
     infoDonationCloudtips: string;
     infoDonationsFallback: string;
     infoWalletUsdtTrc: string;
@@ -229,12 +229,12 @@ const en: Translations = {
     infoDonationsTitle: "Support the project",
     infoDonationsText:
         "Game Radar is free and open source. If it helps you, you can support development.",
-    infoDonationsRussiaTitle: "For users in Russia",
-    infoDonationsInternationalTitle: "For users in other countries",
+    infoDonationsCardsTitle: "Bank cards (Russia and other countries)",
+    infoDonationsCryptoTitle: "Cryptocurrency",
     infoDonationsCryptoIntro:
-        "Cryptocurrency (no registration, direct transfer):",
+        "No registration, direct transfer:",
     infoDonationCryptobotAction: "Send via CryptoBot",
-    infoDonationDonateStream: "Donate.Stream (cards, SBP)",
+    infoDonationLavaTop: "Donate by card (lava.top)",
     infoDonationCloudtips: "CloudTips (card transfer)",
     infoDonationsFallback:
         "If one method is unavailable in your region, use another from the list above (for example, direct USDT TRC20). Donations go toward maintenance, bug fixes, and new features.",
@@ -441,12 +441,12 @@ const ru: Translations = {
     infoDonationsTitle: "Поддержать проект",
     infoDonationsText:
         "Game Radar полностью бесплатен и открыт. Если он вам полезен, вы можете поддержать развитие проекта.",
-    infoDonationsRussiaTitle: "Для пользователей из России",
-    infoDonationsInternationalTitle: "Для пользователей из других стран",
+    infoDonationsCardsTitle: "Банковские карты (Россия и другие страны)",
+    infoDonationsCryptoTitle: "Криптовалюта",
     infoDonationsCryptoIntro:
-        "Криптовалюта (без регистрации и без посредников):",
+        "Без регистрации и без посредников:",
     infoDonationCryptobotAction: "Отправить через CryptoBot",
-    infoDonationDonateStream: "Donate.Stream (карты, СБП)",
+    infoDonationLavaTop: "Поддержать картой (lava.top)",
     infoDonationCloudtips: "CloudTips (перевод на карту)",
     infoDonationsFallback:
         "Если один способ недоступен в вашем регионе, используйте альтернативу из списка выше (например, прямой перевод в USDT TRC20). Пожертвования идут на поддержку проекта, исправления багов и новые функции.",
