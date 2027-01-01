@@ -192,3 +192,30 @@ func (a *App) GetBlipType() models.Blip {
 func (a *App) GetTheme() models.Theme {
 	return a.config.getTheme()
 }
+
+// ReportRadarStats logs overlay rendering statistics collected by the frontend over one interval.
+// Latency is measured from sound analysis to the first drawn frame, in milliseconds.
+func (a *App) ReportRadarStats(fps, maxFrameGap, blips, dropped, avgLatency, maxLatency float64) {
+	a.logger.InfoContext(a.ctx, "radar stats",
+		"fps", fps,
+		"max_frame_gap_ms", maxFrameGap,
+		"blips", blips,
+		"dropped", dropped,
+		"avg_latency_ms", avgLatency,
+		"max_latency_ms", maxLatency,
+	)
+}
+
+// GetSoftwareRendering reports whether the window is set to be drawn without the GPU.
+func (a *App) GetSoftwareRendering() bool {
+	return a.config.getSoftwareRendering()
+}
+
+// SetSoftwareRendering saves the setting; WebView2 applies it only on the next app start.
+func (a *App) SetSoftwareRendering(enabled bool) error {
+	if err := a.config.setSoftwareRendering(enabled); err != nil {
+		return fmt.Errorf("app.SetSoftwareRendering: failed to save config: %w", err)
+	}
+	a.logger.InfoContext(a.ctx, "software rendering changed", "enabled", enabled, "restart_required", a.IsRestartRequired())
+	return nil
+}

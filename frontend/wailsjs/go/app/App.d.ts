@@ -16,6 +16,8 @@ export function GetLanguage():Promise<string>;
 
 export function GetSelectedDevice():Promise<models.DeviceSpeakers>;
 
+export function GetSoftwareRendering():Promise<boolean>;
+
 export function GetTheme():Promise<models.Theme>;
 
 export function GetThemes():Promise<Array<models.Theme>>;
@@ -26,7 +28,13 @@ export function InitTray(arg1:Array<number>):Promise<void>;
 
 export function IsOverlayMode():Promise<boolean>;
 
+export function IsRestartRequired():Promise<boolean>;
+
 export function QuitFromTray():Promise<void>;
+
+export function ReportRadarStats(arg1:number,arg2:number,arg3:number,arg4:number,arg5:number,arg6:number):Promise<void>;
+
+export function RestartApp():Promise<void>;
 
 export function SetDevice(arg1:models.DeviceSpeakers):Promise<void>;
 
@@ -35,6 +43,8 @@ export function SetLanguage(arg1:string):Promise<void>;
 export function SetNormalWindow():Promise<void>;
 
 export function SetRadarOverlay():Promise<void>;
+
+export function SetSoftwareRendering(arg1:boolean):Promise<void>;
 
 export function SetTheme(arg1:models.Theme):Promise<void>;
 

@@ -2,7 +2,6 @@ package audiodriver
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"game-radar/models"
 	"log/slog"
@@ -159,24 +158,14 @@ func (w *WCA) LoopbackDeviceSpeakers(ctx context.Context, device models.DeviceSp
 		case <-ctx.Done():
 			return nil
 		default:
-			if err := watchEvent(ctx, audioReadyEvent); err != nil {
-				if errors.Is(err, context.Canceled) {
-					return nil
-				}
-				return fmt.Errorf("watchEvent failed: %w", err)
+			if err := waitForPeriod(audioReadyEvent); err != nil {
+				return fmt.Errorf("waitForPeriod failed: %w", err)
 			}
 
 			if err := ami.GetChannelsPeakValues(device.Channels, peaks); err != nil {
 				return fmt.Errorf("getChannelsPeakValues failed: %w", err)
 			}
 			writer.Write(peaks)
-
-			// Delay between polling cycles.
-			if device.Latency > 0 {
-				time.Sleep(device.Latency)
-			} else {
-				time.Sleep(50 * time.Millisecond) // default delay
-			}
 		}
 	}
 }
@@ -377,22 +366,18 @@ func (w *WCA) getDefaultDeviceID(de *wca.IMMDeviceEnumerator) (string, error) {
 	return pwszID, nil
 }
 
-func watchEvent(ctx context.Context, event uintptr) error {
-	result := make(chan error, 1)
-
-	go func() {
-		dw := wca.WaitForSingleObject(event, wca.INFINITE)
-		if dw != 0 {
-			result <- fmt.Errorf("WaitForSingleObject failed with code %d", dw)
-		} else {
-			result <- nil
-		}
-	}()
-
-	select {
-	case err := <-result:
-		return err
-	case <-ctx.Done():
-		return context.Canceled
+// waitForPeriod blocks until the audio engine finishes the next device period.
+// The wait is bounded so that the caller can notice cancellation when the device sends no events.
+func waitForPeriod(event uintptr) error {
+	const (
+		waitObject0   = 0x00000000
+		waitTimeout   = 0x00000102
+		maxWaitMillis = 100
+	)
+	switch code := wca.WaitForSingleObject(event, maxWaitMillis); code {
+	case waitObject0, waitTimeout:
+		return nil
+	default:
+		return fmt.Errorf("WaitForSingleObject returned %#x", code)
 	}
 }

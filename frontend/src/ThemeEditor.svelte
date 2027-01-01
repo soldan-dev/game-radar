@@ -33,6 +33,7 @@
   import ThemeParamHint from "./components/ThemeParamHint.svelte";
   import ColorPicker from "./components/ColorPicker.svelte";
   import NumberInput from "./components/NumberInput.svelte";
+  import SoftwareRenderingSwitch from "./components/SoftwareRenderingSwitch.svelte";
   import AudioPlayer from "./AudioPlayer.svelte";
 
   import { safeLogError, safeLogInfo } from "./utils/logger";
@@ -262,6 +263,7 @@
     </CardHeader>
 
     <CardContent class="space-y-4 min-h-0 overflow-auto">
+      <SoftwareRenderingSwitch />
       {#if draftTheme}
         <div class="rounded-lg border bg-muted/10 p-3 space-y-5">
           {#if themes.length === 0}

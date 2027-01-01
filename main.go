@@ -6,6 +6,7 @@ import (
 	"game-radar/app"
 	"log/slog"
 	"os"
+	"runtime"
 	"sync"
 
 	"github.com/getlantern/systray"
@@ -29,6 +30,7 @@ var appIcon []byte
 
 func main() {
 	slog.Info("main begin")
+	app.WaitForPreviousInstance()
 	config, err := app.LoadConfig()
 	if err != nil {
 		slog.Error("config load failed", "error", err)
@@ -54,11 +56,16 @@ func main() {
 
 	a := app.NewApp(AppName, appVersion, config, logs.backendLogger)
 	slog.Info("app initialized", "version", appVersion)
-	go systray.Run(func() { a.InitTray(appIcon) }, func() { a.ShutdownTray() })
+	go func() {
+		// A Win32 window only receives messages on the thread that created it. Without this lock
+		// the Go scheduler may move the message loop to another thread and the tray menu stops opening.
+		runtime.LockOSThread()
+		systray.Run(func() { a.InitTray(appIcon) }, func() { a.ShutdownTray() })
+	}()
 	slog.Info("systray goroutine started")
 
 	// Create application with options
-	slog.Info("wails run start")
+	slog.Info("wails run start", "software_rendering", config.Radar.SoftwareRendering)
 	err = wails.Run(&options.App{
 		Title:  AppName,
 		Width:  app.DefaultWindowWidth,
@@ -76,6 +83,7 @@ func main() {
 			a.StopRadar()
 			a.ShutdownTray()
 			systray.Quit()
+			a.RelaunchIfRequested()
 			closeLogs()
 			slog.Info("onshutdown complete")
 		},
@@ -86,6 +94,7 @@ func main() {
 			a,
 		},
 		Windows: &windows.Options{
+			WebviewGpuIsDisabled:              config.Radar.SoftwareRendering,
 			WebviewIsTransparent:              true,
 			WindowIsTranslucent:               true, // enables window translucency in overlay mode
 			DisableFramelessWindowDecorations: true,

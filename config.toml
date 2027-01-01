@@ -4,6 +4,7 @@ language = "ru"
   theme_name = "Default"
   device_speakers_id = "{0.0.0.00000000}.{76eacc31-0fda-4510-92da-48fbc8b18913}"
   intensity_filter = 0.1
+  software_rendering = true
   amplifier = 1.0
 
 [logs]

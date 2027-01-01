@@ -110,7 +110,7 @@
   {#if overlayMode}
     <div class="overlay-root">
       {#key radarRenderKey}
-        <Radar />
+        <Radar overlay />
       {/key}
     </div>
   {:else}
@@ -157,6 +157,7 @@
     min-height: 0;
     width: 100%;
     height: 100%;
+    overflow: hidden;
   }
 
   .overlay-root {
@@ -164,8 +165,10 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
     background: transparent;
   }
 
